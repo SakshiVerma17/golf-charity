@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏌️ Golf Charity Platform
 
-## Getting Started
+A full-stack web application built with **Next.js**, **Supabase**, and **Tailwind CSS** that allows users to:
 
-First, run the development server:
+- Register and login securely
+- Add and manage golf scores
+- Participate in monthly draws
+- Check results and winnings
+- View leaderboard rankings
 
+---
+
+## 🚀 Live Features
+
+### 👤 Authentication
+- Email & password signup/login using Supabase Auth
+- Protected dashboard (only logged-in users can access)
+
+### 📊 Score Tracking
+- Add golf scores (1–45 range)
+- Edit or delete scores
+- Stores user-specific data securely
+
+### 🎲 Monthly Draw System
+- Admin can generate random monthly draw numbers
+- Each draw contains 5 random numbers (1–45)
+
+### 🎯 Result System
+- Matches user scores with draw numbers
+- Calculates number of matches
+- Computes prize based on matches
+
+### 🏆 Leaderboard
+- Shows top users based on best match results
+
+---
+
+## 🧰 Tech Stack
+
+- **Frontend:** Next.js (App Router)
+- **Backend:** Supabase (Auth + Database)
+- **Styling:** Tailwind CSS
+- **Database:** PostgreSQL (via Supabase)
+
+---
+
+## 📂 Project Structure
+app/
+├── page.tsx (Home)
+├── login/page.tsx
+├── signup/page.tsx
+├── dashboard/page.tsx
+├── components/
+│ └── Navbar.tsx
+
+lib/
+└── supabase.ts
+
+
+---
+
+## 🔐 Security Features
+
+- Dashboard is protected (redirects if not logged in)
+- User-specific data isolation using Supabase `auth.uid()`
+- Row Level Security (RLS) enabled in database
+
+---
+
+## ⚠️ Important Notes
+
+### 💳 Payment Integration (Stripe)
+Stripe payment system is **NOT implemented** in this project.
+
+Reason:
+- Stripe requires **invitation / approval for Indian accounts before activation**
+- Due to this limitation, payment gateway integration was skipped
+
+This can be added later once Stripe onboarding is available.
+
+---
+
+## 🛠️ Setup Instructions
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/golf-charity-platform.git
+cd golf-charity-platform
+```
+### 1. Install Dependencies
+```bash
+npm install
+```
+### 2. Run the project
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
